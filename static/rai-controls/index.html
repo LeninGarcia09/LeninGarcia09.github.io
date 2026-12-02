@@ -161,140 +161,15 @@
   .line-dash-blue { border-top: 2.5px dashed var(--blue-flow); }
   .line-dash-red { border-top: 2.5px dashed var(--red-deny); }
 
-  /* Optional Top Architecture Guide */
-  .guide-wrap {
-    margin-bottom: 12px;
-  }
-  .guide-toggle {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 14px;
-    cursor: pointer;
-    font-size: 12.5px;
-    color: var(--navy);
-    text-align: left;
-    transition: background 0.15s, border-color 0.15s;
-  }
-  .guide-toggle:hover {
-    background: #eff6ff;
-    border-color: #93c5fd;
-  }
-  .guide-toggle-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .guide-pill {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 2px 7px;
-    border-radius: 4px;
-    background: var(--ice);
-    color: var(--navy);
-  }
-  .guide-cta {
-    color: #0284c7;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .guide-chevron {
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .guide-drawer {
-    display: none;
-    margin-top: 8px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px 16px;
-  }
-  .guide-drawer.open {
-    display: block;
-  }
-  .guide-drawer-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-  }
-  .guide-drawer-head h3 {
-    font-size: 15px;
-    color: var(--navy);
-    margin: 0;
-  }
-  .guide-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-  @media (max-width: 900px) {
-    .guide-grid { grid-template-columns: 1fr; }
-  }
-  .guide-item h5 {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-  .guide-item p {
-    font-size: 12.5px;
-    color: var(--text);
-    line-height: 1.45;
-  }
-
   /* Main Layout */
   .main-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 340px;
     gap: 16px;
     align-items: start;
   }
-  .main-grid.has-inspector {
-    grid-template-columns: 1fr 340px;
-  }
-  .inspector.hidden {
-    display: none;
-  }
-  .inspector-head-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .inspector-head-row .inspector-badge {
-    margin-bottom: 0;
-  }
-  .inspector-close {
-    border: 1px solid var(--border);
-    background: #f8fafc;
-    color: var(--muted);
-    border-radius: 5px;
-    padding: 2px 8px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .inspector-close:hover {
-    background: #e2e8f0;
-    color: var(--navy);
-  }
   @media (max-width: 1100px) {
-    .main-grid, .main-grid.has-inspector { grid-template-columns: 1fr; }
+    .main-grid { grid-template-columns: 1fr; }
     .inspector { position: static !important; }
   }
 
@@ -495,7 +370,10 @@
   .st-ga { background: #dcfce7; color: #166534; }
   .st-new { background: #dbeafe; color: #1e40af; }
   .st-prev { background: #fef3c7; color: #92400e; }
-  .st-ver { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+  .tool-link { color: inherit; text-decoration: none; border-bottom: 1px dotted #94a3b8; }
+  .tool-link:hover { color: #0284c7; border-bottom-color: #0284c7; }
+  a.ms-badge { text-decoration: none; }
+  a.ms-badge:hover { background: #dbeafe; border-color: #60a5fa; }
   .st-cust { background: #fae8ff; color: #86198f; border: 1px solid #e9d5ff; }
   .when-list {
     list-style: none;
@@ -826,6 +704,184 @@
     flex-wrap: wrap;
     gap: 8px;
   }
+
+  /* Unified Risk & Scenario Tab */
+  #riskReviewTab { display: none; }
+  #riskReviewTab.active { display: block; }
+/* Compact Top Matrix Selector */
+  .selector-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .sel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .nav-section-title {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--muted);
+  }
+  .risk-matrix {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .scen-matrix {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 6px;
+  }
+  @media (max-width: 900px) {
+    .risk-matrix { grid-template-columns: repeat(2, 1fr); }
+    .scen-matrix { grid-template-columns: 1fr; }
+  }
+  .nav-item {
+    width: 100%; text-align: left; background: #fff;
+    border: 1px solid #e2e8f0; border-radius: 6px;
+    padding: 6px 8px; cursor: pointer;
+    display: flex; align-items: center; gap: 7px; transition: all 0.15s;
+  }
+  .nav-item:hover { border-color: #94a3b8; background: #f8fafc; }
+  .nav-item.active {
+    border-color: var(--blue-flow); background: #eff6ff;
+    box-shadow: 0 0 0 1.5px var(--blue-flow);
+  }
+  .nav-item.scen.active {
+    border-color: var(--red-deny); background: #fef2f2;
+    box-shadow: 0 0 0 1.5px var(--red-deny);
+  }
+  .nav-num {
+    width: 19px; height: 19px; border-radius: 50%;
+    background: var(--navy); color: #fff; font-size: 10px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .nav-item.scen .nav-num { background: var(--red-deny); font-size: 9.5px; }
+  .nav-title { font-size: 11.5px; font-weight: 700; color: var(--navy); line-height: 1.15; }
+  .nav-sub { font-size: 9.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Right Main Review Area */
+  .review-main { display: flex; flex-direction: column; gap: 12px; }
+
+  /* Pinned Active Context Card */
+  .context-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--blue-flow);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .context-card.scen-mode { border-left-color: var(--red-deny); }
+  .ctx-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .ctx-badge {
+    display: inline-block; font-size: 10.5px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 2px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1;
+  }
+  .context-card.scen-mode .ctx-badge { background: #fee2e2; color: #b91c1c; }
+  .ctx-title { font-size: 18px; font-weight: 700; color: var(--navy); margin-top: 4px; }
+  .ctx-nav { display: flex; gap: 6px; }
+  .ctx-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--navy);
+    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  }
+  .ctx-btn:hover { background: #f1f5f9; }
+  .ctx-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px;
+    font-size: 12.5px; margin-top: 6px;
+  }
+  @media (max-width: 900px) { .ctx-grid { grid-template-columns: 1fr; } }
+  .ctx-box { background: #f8fafc; padding: 8px 10px; border-radius: 6px; border: 1px solid #e2e8f0; }
+  .ctx-box.harm { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
+  .ctx-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+  .ctx-box.harm .ctx-label { color: #b91c1c; }
+
+  .scen-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px;
+  }
+  @media (max-width: 900px) { .scen-steps { grid-template-columns: 1fr 1fr; } }
+  .scen-step {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid var(--red-deny);
+    border-radius: 6px; padding: 8px 10px; font-size: 11.5px;
+  }
+
+  /* Diagram Card */
+  #riskReviewTab .arch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    overflow-x: auto;
+  }
+  #riskReviewTab .canvas-wrap { position: relative; display: flex; flex-direction: column; gap: 34px; padding: 4px 10px; min-width: 760px; }
+  #riskReviewTab svg.flow-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+  #riskReviewTab svg.flow-overlay path { transition: opacity 0.2s, stroke-width 0.2s; }
+  #riskReviewTab svg.flow-overlay path.dimmed-flow { opacity: 0.12; }
+  #riskReviewTab svg.flow-overlay path.active-flow { stroke-width: 2.8; opacity: 1; }
+
+  #riskReviewTab .stage-row { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: stretch; position: relative; z-index: 3; }
+  #riskReviewTab .stage-label {
+    border: 1px solid var(--border); border-radius: 7px; padding: 8px 6px;
+    display: flex; flex-direction: column; justify-content: center; text-align: center;
+  }
+  #riskReviewTab .stage-label strong { font-size: 10.5px; color: var(--navy); text-transform: uppercase; }
+  #riskReviewTab .stage-label span { font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+  .stage-govern { border-left: 4px solid #1e3a5f; background: #eef3f9; }
+  .stage-runtime { border-left: 4px solid #0284c7; background: #ffffff; }
+  .stage-assure { border-left: 4px solid #0f766e; background: #eef7f6; }
+
+  #riskReviewTab .nodes-row { display: grid; gap: 10px; }
+  .row-4 { grid-template-columns: repeat(4, 1fr); }
+  .row-5 { grid-template-columns: repeat(5, 1fr); }
+
+  #riskReviewTab .node {
+    border-radius: 7px; padding: 9px 10px; cursor: pointer;
+    border: 1.5px solid var(--border); transition: all 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 82px;
+  }
+  .node:hover { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(15,23,42,0.08); }
+  .node.dimmed { opacity: 0.22; }
+  .node.highlight { box-shadow: 0 0 0 2.5px var(--hl-color, var(--blue-flow)); }
+  .node.selected { box-shadow: 0 0 0 3px #0f172a; }
+
+  .tier-govern { background: #eef3f9; border-color: #cbd8ea; border-top: 3.5px solid #1e3a5f; }
+  .tier-runtime { background: #fff; border-color: #cbd5e1; border-top: 3.5px solid #0284c7; }
+  .tier-assure { background: #eef7f6; border-color: #bfe0dc; border-top: 3.5px solid #0f766e; }
+
+  #riskReviewTab .node-title { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 4px; line-height: 1.2; }
+  #riskReviewTab .node-sub { font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+  #riskReviewTab .pills { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+  #riskReviewTab .pill { font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px; color: #fff; }
+  #riskReviewTab .st-tag { font-size: 8.5px; font-weight: 700; padding: 1px 4px; border-radius: 3px; text-transform: uppercase; }
+  .st-ga { background: #dcfce7; color: #166534; }
+  .st-new { background: #dbeafe; color: #1e40af; }
+  .st-prev { background: #fef3c7; color: #92400e; }
+  .tool-link { color: inherit; text-decoration: none; border-bottom: 1px dotted #94a3b8; }
+  .tool-link:hover { color: #0284c7; border-bottom-color: #0284c7; }
+  a.ms-badge { text-decoration: none; }
+  a.ms-badge:hover { background: #dbeafe; border-color: #60a5fa; }
+  .st-cust { background: #fae8ff; color: #86198f; }
+
+  /* Bottom Control Detail Drawer (never hides top Risk/Scenario card) */
+  .detail-drawer {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .detail-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 14px; margin-top: 8px; font-size: 12.5px; }
+  @media (max-width: 900px) { .detail-grid { grid-template-columns: 1fr; } }
+  #riskReviewTab .ms-badge {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600;
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+    padding: 2px 6px; border-radius: 4px; margin: 2px 4px 2px 0;
+  }
 </style>
 </head>
 <body>
@@ -840,41 +896,11 @@
       <button class="tab-btn active" onclick="switchView('arch', this)">Logical Controls</button>
       <button class="tab-btn" onclick="switchView('tech', this)">Microsoft &amp; Azure Stack</button>
       <button class="tab-btn" onclick="switchView('matrix', this)">13 &times; 6 Matrix</button>
-      <a class="tab-btn" href="rai-risk-review.html" style="text-decoration:none;color:#0284c7;">Risk &amp; Scenario Review &rarr;</a>
+      <button class="tab-btn" onclick="switchView('risks', this)">10 RAI Risks &amp; Scenarios</button>
     </div>
   </div>
 
   <div class="arch-view" id="archView">
-    <div class="guide-wrap">
-      <button type="button" class="guide-toggle" id="guideToggle" aria-expanded="false" onclick="toggleGuide()">
-        <span class="guide-toggle-left">
-          <span class="guide-pill">Architecture Guide</span>
-          <span>To learn how to navigate this information and quick instructions, <span class="guide-cta">click here</span></span>
-        </span>
-        <span class="guide-chevron" id="guideChevron">Show &#9662;</span>
-      </button>
-      <div class="guide-drawer" id="guideDrawer">
-        <div class="guide-drawer-head">
-          <h3>Select a Control or Principle</h3>
-          <button type="button" class="inspector-close" onclick="toggleGuide(false)">Hide &times;</button>
-        </div>
-        <div class="guide-grid">
-          <div class="guide-item">
-            <h5>How to use this view</h5>
-            <p>Click any of the <strong>13 control components</strong> to see what it does, why it is critical for AI builders, and which Responsible AI principles it carries.</p>
-          </div>
-          <div class="guide-item">
-            <h5>Multi-Principle Filtering</h5>
-            <p>Use the <strong>Principle buttons</strong> below or the <strong>6 Principle cards</strong> at the bottom to highlight every component that enforces that principle (solid border = Primary, dashed border = Supporting).</p>
-          </div>
-          <div class="guide-item">
-            <h5>Why the red dashed lines matter</h5>
-            <p>Runtime controls are not passive observers&mdash;<strong>Input/output checks</strong>, <strong>Action enforcement</strong>, and <strong>Outcome alerts</strong> can actively deny, block, or halt unsafe behavior.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="toolbar">
       <div class="filter-group" id="principleFilters">
         <span class="filter-label">Filter by Principle:</span>
@@ -889,7 +915,7 @@
       </div>
     </div>
 
-    <div class="main-grid" id="mainGrid">
+    <div class="main-grid">
       <div class="arch-card">
         <div class="canvas-wrap" id="canvasWrap">
           <svg class="flow-overlay" id="flowSvg"></svg>
@@ -928,8 +954,23 @@
         </div>
       </div>
 
-      <!-- Inspector Panel (opens on selection) -->
-      <aside class="inspector hidden" id="inspector"></aside>
+      <!-- Inspector Panel -->
+      <aside class="inspector" id="inspector">
+        <div class="inspector-badge">Architecture Guide</div>
+        <h2>Select a Control or Principle</h2>
+        <div class="ins-section">
+          <h5>How to use this view</h5>
+          <p>Click any of the <strong>13 control components</strong> to see what it does, why it is critical for AI builders, and which Responsible AI principles it carries.</p>
+        </div>
+        <div class="ins-section">
+          <h5>Multi-Principle Filtering</h5>
+          <p>Use the <strong>Principle buttons</strong> above or the <strong>6 Principle cards</strong> below to highlight every component that enforces that principle (solid border = Primary, dashed border = Supporting).</p>
+        </div>
+        <div class="ins-section">
+          <h5>Why the red dashed lines matter</h5>
+          <p>Runtime controls are not passive observers—<strong>Input/output checks</strong>, <strong>Action enforcement</strong>, and <strong>Outcome alerts</strong> can actively deny, block, or halt unsafe behavior.</p>
+        </div>
+      </aside>
     </div>
   </div>
 
@@ -938,6 +979,55 @@
     <h3 style="margin-bottom:4px;color:var(--navy);">Scale AI with trust. Control ten Responsible AI risks.</h3>
     <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Each risk maps to specific architecture controls below. Click <strong>Trace Controls in Architecture &rarr;</strong> on any risk to highlight how this architecture mitigates it. <em>(Illustrative mapping to NIST AI RMF / EU AI Act; not a compliance determination.)</em></p>
     <div class="risks-grid" id="risksGrid"></div>
+  </div>
+
+  <!-- Unified Risk & Scenario Review Tab -->
+  <div id="riskReviewTab">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+      <span style="font-size:13px;color:var(--muted);">Select any of the <strong>10 Responsible AI Risks</strong> or <strong>3 Guided Scenarios</strong>; click any highlighted control to inspect evidence &amp; Microsoft tooling below.</span>
+      <div class="view-tabs">
+        <button class="tab-btn active" onclick="rrSetMode('arch', this)">Logical Controls</button>
+        <button class="tab-btn" onclick="rrSetMode('tech', this)">Microsoft &amp; Azure Stack</button>
+      </div>
+    </div>
+    <!-- Compact 5x2 Risk Matrix + 3 Guided Scenarios -->
+  <section class="selector-panel">
+    <div class="sel-header">
+      <span class="nav-section-title">10 Responsible AI Risks &amp; 3 Guided Scenarios (Click any tile to trace controls)</span>
+      <button class="ctx-btn" style="padding:2px 8px;font-size:11px;" onclick="const b=document.getElementById('selBody');const h=b.style.display==='none';b.style.display=h?'block':'none';this.textContent=h?'Hide Matrix':'Show Matrix';">Hide Matrix</button>
+    </div>
+    <div id="selBody">
+      <div class="risk-matrix" id="riskList"></div>
+      <div class="scen-matrix" id="scenList"></div>
+    </div>
+  </section>
+
+  <!-- Main Review Area -->
+  <main class="review-main">
+      <section class="context-card" id="contextCard"></section>
+
+      <section class="arch-card">
+        <div class="canvas-wrap" id="rr-canvasWrap">
+          <svg class="flow-overlay" id="rr-flowSvg"></svg>
+          <div class="stage-row">
+            <div class="stage-label stage-govern"><strong>Govern &amp; Map</strong><span>Pre-release</span></div>
+            <div class="nodes-row row-4" id="rr-row1"></div>
+          </div>
+          <div class="stage-row">
+            <div class="stage-label stage-runtime"><strong>Enforce &amp; Bound</strong><span>Runtime</span></div>
+            <div class="nodes-row row-5" id="rr-row2"></div>
+          </div>
+          <div class="stage-row">
+            <div class="stage-label stage-assure"><strong>Measure &amp; Redress</strong><span>Assurance</span></div>
+            <div class="nodes-row row-4" id="rr-row3"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-drawer" id="detailDrawer">
+        <div style="font-size:12.5px;color:var(--muted);">Click any highlighted control box above to inspect <strong>what it does</strong>, <strong>required evidence</strong>, and <strong>Microsoft &amp; Azure tooling</strong> while keeping the active Risk or Scenario pinned above.</div>
+      </section>
+  </main>
   </div>
 
   <!-- Matrix View -->
@@ -976,9 +1066,9 @@ const NODES = [
     items: ['Registers AI system, risk tier & accountable owner'],
     evidence: 'System ID, named owner & live release link',
     msTools: [
-      { name: 'Microsoft Agent 365 (Registry)', status: 'ver' },
-      { name: 'Microsoft Foundry governance (Control Plane)', status: 'ver' },
-      { name: 'Microsoft Entra Agent ID', status: 'ga' }
+      { name: 'Microsoft Agent 365 (Registry)', status: 'ga', url: 'https://learn.microsoft.com/en-us/microsoft-agent-365/overview' },
+      { name: 'Microsoft Foundry governance (Control Plane)', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/foundry/control-plane/overview' },
+      { name: 'Microsoft Entra Agent ID', status: 'ga', url: 'https://learn.microsoft.com/en-us/entra/agent-id/what-is-agent-id-platform' }
     ],
     whenToUse: [
       { tool: 'Microsoft Agent 365', role: 'Org-wide agent registry across M365, Copilot Studio, Foundry & partner platforms.' },
@@ -995,9 +1085,9 @@ const NODES = [
     items: ['Pins model, prompt, data provenance & guardrail versions with rollback'],
     evidence: 'Immutable release manifest, data lineage & rollback test',
     msTools: [
-      { name: 'Microsoft Foundry governance', status: 'ver' },
-      { name: 'Azure App Configuration (AI config)', status: 'ga' },
-      { name: 'GitHub / Azure DevOps CI-CD', status: 'ga' }
+      { name: 'Microsoft Foundry governance', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/foundry/control-plane/overview' },
+      { name: 'Azure App Configuration (AI config)', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/azure-app-configuration/concept-ai-configuration' },
+      { name: 'GitHub / Azure DevOps CI-CD', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/devops/pipelines/' }
     ],
     techSummary: 'Pinned model, prompt & guardrail manifests + rollback',
     primary: ['RS', 'T', 'A'], supporting: ['PS'],
@@ -1008,9 +1098,9 @@ const NODES = [
     items: ['Assesses fairness, harms, access needs & excluded users'],
     evidence: 'Signed RAI Impact Assessment & acceptance criteria',
     msTools: [
-      { name: 'AI Impact Assessment Guide & Template', status: 'ga' },
-      { name: 'Purview Compliance Manager', status: 'ga' },
-      { name: 'Microsoft RAI Standard', status: 'ga' }
+      { name: 'AI Impact Assessment Guide & Template', status: 'ga', url: 'https://www.microsoft.com/en-us/ai/tools-practices' },
+      { name: 'Purview Compliance Manager', status: 'ga', url: 'https://learn.microsoft.com/en-us/purview/compliance-manager' },
+      { name: 'Microsoft RAI Standard', status: 'ga', url: 'https://www.microsoft.com/en-us/ai/tools-practices' }
     ],
     techSummary: 'Pre-release harm, fairness & accessibility review',
     primary: ['F', 'I', 'A'], supporting: ['RS', 'PS'],
@@ -1021,9 +1111,9 @@ const NODES = [
     items: ['Enforces governance rules, human gates & scoped approvals'],
     evidence: 'Policy ruleset version & human sign-off records',
     msTools: [
-      { name: 'Microsoft Agent 365 (Requests)', status: 'ver' },
-      { name: 'Microsoft Purview', status: 'ga' },
-      { name: 'Azure Policy', status: 'ga' }
+      { name: 'Microsoft Agent 365 (Requests)', status: 'ga', url: 'https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-requests' },
+      { name: 'Microsoft Purview', status: 'ga', url: 'https://learn.microsoft.com/en-us/purview/dspm-for-ai' },
+      { name: 'Azure Policy', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/governance/policy/overview' }
     ],
     whenToUse: [
       { tool: 'Microsoft Agent 365', role: 'Human approval workflows for agent publishing, plugins & MCP access.' },
@@ -1041,10 +1131,10 @@ const NODES = [
     items: ['Enforces auth, isolation, AI disclosure/provenance, recourse & accessible/multilingual UI'],
     evidence: 'Auth/tenant logs, WCAG/locale check & provenance/disclosure proof',
     msTools: [
-      { name: 'Microsoft Entra ID / External ID', status: 'ga' },
-      { name: 'Azure Front Door / WAF', status: 'ga' },
-      { name: 'Azure Translator & Speech (Foundry Tools)', status: 'ga' },
-      { name: 'HAX Toolkit · Accessibility Insights', status: 'ga' }
+      { name: 'Microsoft Entra ID / External ID', status: 'ga', url: 'https://learn.microsoft.com/en-us/entra/external-id/' },
+      { name: 'Azure Front Door / WAF', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/afds-overview' },
+      { name: 'Azure Translator & Speech (Foundry Tools)', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/ai-services/translator/' },
+      { name: 'HAX Toolkit · Accessibility Insights', status: 'ga', url: 'https://www.microsoft.com/en-us/ai/tools-practices' }
     ],
     techSummary: 'Auth/isolation, AI disclosure, WCAG & locale UI',
     primary: ['PS', 'I', 'T'], supporting: ['RS', 'A'],
@@ -1055,9 +1145,9 @@ const NODES = [
     items: ['Bounds task steps; filters prompt injection, safety & PII on input/output'],
     evidence: 'Filter block/pass telemetry & PII redaction logs',
     msTools: [
-      { name: 'Azure AI Content Safety', status: 'ga' },
-      { name: 'AI gateway in Azure APIM', status: 'ga' },
-      { name: 'Purview Unlabeled GenAI DLP', status: 'new' }
+      { name: 'Azure AI Content Safety', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview' },
+      { name: 'AI gateway in Azure APIM', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities' },
+      { name: 'Purview Unlabeled GenAI DLP', status: 'new', url: 'https://learn.microsoft.com/en-us/partner-center/announcements/2026-november' }
     ],
     whenToUse: [
       { tool: 'Azure AI Content Safety', role: 'Prompt Shields (jailbreaks) & harmful content filtering on inputs/outputs.' },
@@ -1073,9 +1163,9 @@ const NODES = [
     items: ['Filters grounding data by user ACLs, provenance, freshness & attaches citations'],
     evidence: 'ACL-trimmed query trace, data provenance & citation IDs',
     msTools: [
-      { name: 'Azure AI Search (ACL-trimmed)', status: 'ga' },
-      { name: 'Microsoft Purview Labels', status: 'ga' },
-      { name: 'Microsoft IQ (Work / Foundry IQ)', status: 'new' }
+      { name: 'Azure AI Search (ACL-trimmed)', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/search/search-security-trimming-for-azure-search' },
+      { name: 'Microsoft Purview Labels', status: 'ga', url: 'https://learn.microsoft.com/en-us/purview/sensitivity-labels' },
+      { name: 'Microsoft IQ (Work / Foundry IQ)', status: 'new', url: 'https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/work-iq' }
     ],
     whenToUse: [
       { tool: 'Azure AI Search', role: 'Custom enterprise RAG indexes when you control document ACLs & freshness.' },
@@ -1091,10 +1181,10 @@ const NODES = [
     items: ['Revalidates tool calls against policy, scopes tokens & enables human override'],
     evidence: 'Pre-action policy decision & human override logs',
     msTools: [
-      { name: 'AI gateway in Azure APIM', status: 'ga' },
-      { name: 'Agent 365 (Tools Registry)', status: 'ver' },
-      { name: 'Microsoft Entra Agent ID', status: 'ga' },
-      { name: 'HAX Toolkit', status: 'ga' }
+      { name: 'AI gateway in Azure APIM', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities' },
+      { name: 'Agent 365 (Tools Registry)', status: 'ga', url: 'https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-tools-overview' },
+      { name: 'Microsoft Entra Agent ID', status: 'ga', url: 'https://learn.microsoft.com/en-us/entra/agent-id/what-is-agent-id-platform' },
+      { name: 'HAX Toolkit', status: 'ga', url: 'https://www.microsoft.com/en-us/ai/tools-practices' }
     ],
     techSummary: 'Deterministic tool policy check & human override',
     primary: ['RS', 'PS', 'A'], supporting: [],
@@ -1105,8 +1195,8 @@ const NODES = [
     items: ['Enforces final backend authorization & commits actual transaction'],
     evidence: 'Authoritative API access & transaction audit log',
     msTools: [
-      { name: 'Microsoft Entra ID', status: 'ga' },
-      { name: 'Azure APIM / App Service / Functions', status: 'ga' }
+      { name: 'Microsoft Entra ID', status: 'ga', url: 'https://learn.microsoft.com/en-us/entra/fundamentals/whatis' },
+      { name: 'Azure APIM / App Service / Functions', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts' }
     ],
     techSummary: 'Authoritative backend auth & transaction commit',
     primary: ['PS'], supporting: ['RS'],
@@ -1119,9 +1209,9 @@ const NODES = [
     items: ['Tracks quality & outcomes by group; triggers alerts & circuit-breakers'],
     evidence: 'Disaggregated group metrics & alert/stop records',
     msTools: [
-      { name: 'Azure Monitor / App Insights', status: 'ga' },
-      { name: 'Defender for Cloud (AI Threats)', status: 'ver' },
-      { name: 'By-group outcomes pipeline', status: 'cust' }
+      { name: 'Azure Monitor / App Insights', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview' },
+      { name: 'Defender for Cloud (AI Threats)', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection' },
+      { name: 'By-group outcomes pipeline', status: 'cust', url: '' }
     ],
     whenToUse: [
       { tool: 'Foundry governance + Azure Monitor', role: 'Model/agent health, latency, token spend & safety incident alerts.' },
@@ -1137,8 +1227,8 @@ const NODES = [
     items: ['Identifies, diagnoses & mitigates subgroup, held-out & edge failures'],
     evidence: 'Cohort error trees, fairness/eval scorecards & mitigations',
     msTools: [
-      { name: 'RAI Toolbox / Dashboard', status: 'ga' },
-      { name: 'AI Red Teaming Agent (Foundry)', status: 'ver' }
+      { name: 'RAI Toolbox / Dashboard', status: 'ga', url: 'https://responsibleaitoolbox.ai/' },
+      { name: 'AI Red Teaming Agent (Foundry)', status: 'prev', url: 'https://learn.microsoft.com/en-us/azure/foundry/concepts/ai-red-teaming-agent' }
     ],
     techSummary: 'Identify → Diagnose → Mitigate & red-team gates',
     primary: ['F', 'RS', 'I'], supporting: ['PS', 'A'],
@@ -1149,9 +1239,9 @@ const NODES = [
     items: ['Stores immutable, version-bound lineage/provenance, tests, approvals & logs'],
     evidence: 'Release-SHA audit bundle & end-to-end provenance record',
     msTools: [
-      { name: 'Microsoft Purview Compliance Manager & Audit', status: 'ga' },
-      { name: 'Azure Storage (Immutable)', status: 'ga' },
-      { name: 'Microsoft Foundry governance', status: 'ver' }
+      { name: 'Microsoft Purview Compliance Manager & Audit', status: 'ga', url: 'https://learn.microsoft.com/en-us/purview/audit-solutions-overview' },
+      { name: 'Azure Storage (Immutable)', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview' },
+      { name: 'Microsoft Foundry governance', status: 'ga', url: 'https://learn.microsoft.com/en-us/azure/foundry/control-plane/overview' }
     ],
     techSummary: 'Version-bound assessments, evals & audit logs',
     primary: ['T', 'A'], supporting: ['RS', 'PS'],
@@ -1162,9 +1252,9 @@ const NODES = [
     items: ['Routes harm reports & appeals with counterfactual recourse to human review'],
     evidence: 'Appeal tickets, counterfactuals & remediation records',
     msTools: [
-      { name: 'HAX Toolkit', status: 'ga' },
-      { name: 'Dynamics 365 / Power Automate', status: 'ga' },
-      { name: 'RAI Dashboard (Counterfactuals / DiCE)', status: 'ga' }
+      { name: 'HAX Toolkit', status: 'ga', url: 'https://www.microsoft.com/en-us/ai/tools-practices' },
+      { name: 'Dynamics 365 / Power Automate', status: 'ga', url: 'https://learn.microsoft.com/en-us/power-automate/getting-started' },
+      { name: 'RAI Dashboard (Counterfactuals / DiCE)', status: 'ga', url: 'https://responsibleaitoolbox.ai/introducing-responsible-ai-dashboard/' }
     ],
     techSummary: 'Appeal workflow + counterfactual recourse to humans',
     primary: ['F', 'A'], supporting: ['I', 'T'],
@@ -1301,7 +1391,7 @@ function statusLabel(s) {
   if (s === 'new') return '<span class="st-tag st-new">Ignite 26</span>';
   if (s === 'prev') return '<span class="st-tag st-prev">Preview</span>';
   if (s === 'cust') return '<span class="st-tag st-cust">Custom</span>';
-  return '<span class="st-tag st-ver">Verify</span>';
+  return '';
 }
 
 function renderNodes() {
@@ -1318,7 +1408,7 @@ function renderNodes() {
       ...n.supporting.map(pid => `<span class="pill supporting" style="color:${pColor(pid)}">${pid}</span>`)
     ].join('');
 
-    const stackItems = n.msTools.map(t => `<li><span>${t.name}</span> ${statusLabel(t.status)}</li>`).join('');
+    const stackItems = n.msTools.map(t => `<li>${t.url ? `<a class="tool-link" href="${t.url}" target="_blank" rel="noopener">${t.name} &#8599;</a>` : `<span>${t.name}</span>`} ${statusLabel(t.status)}</li>`).join('');
 
     const bodyHtml = currentMode === 'tech'
       ? `<ul class="stack-list">${stackItems}</ul>
@@ -1378,44 +1468,6 @@ function selectPrinciple(pid) {
   });
 }
 
-function toggleGuide(forceState) {
-  const drawer = document.getElementById('guideDrawer');
-  const btn = document.getElementById('guideToggle');
-  const chev = document.getElementById('guideChevron');
-  const open = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('open');
-  drawer.classList.toggle('open', open);
-  btn.setAttribute('aria-expanded', String(open));
-  chev.innerHTML = open ? 'Hide &#9652;' : 'Show &#9662;';
-  setTimeout(drawFlows, 20);
-}
-
-function openInspector(badgeHtml, bodyHtml) {
-  const ins = document.getElementById('inspector');
-  const grid = document.getElementById('mainGrid');
-  ins.innerHTML = `
-    <div class="inspector-head-row">
-      ${badgeHtml}
-      <button type="button" class="inspector-close" onclick="closeInspector()" title="Close details">&times; Close</button>
-    </div>
-    ${bodyHtml}
-  `;
-  ins.classList.remove('hidden');
-  grid.classList.add('has-inspector');
-  setTimeout(drawFlows, 20);
-}
-
-function closeInspector() {
-  selectedNode = null;
-  document.querySelectorAll('.node').forEach(el => el.classList.remove('selected'));
-  highlightNodeFlows(null);
-  const ins = document.getElementById('inspector');
-  const grid = document.getElementById('mainGrid');
-  ins.classList.add('hidden');
-  ins.innerHTML = '';
-  grid.classList.remove('has-inspector');
-  setTimeout(drawFlows, 20);
-}
-
 function runScenario(key, btn) {
   activeScenario = key;
   activePrinciple = 'ALL';
@@ -1433,14 +1485,14 @@ function runScenario(key, btn) {
     p.classList.toggle('active-flow', inSc);
     p.classList.toggle('dimmed-flow', !inSc);
   });
-  openInspector(
-    `<div class="inspector-badge" style="background:#fee2e2;color:#b91c1c;">Guided Risk Scenario</div>`,
-    `<h2>${sc.title}</h2>
+  document.getElementById('inspector').innerHTML = `
+    <div class="inspector-badge" style="background:#fee2e2;color:#b91c1c;">Guided Risk Scenario</div>
+    <h2>${sc.title}</h2>
     <div class="ins-section">
       <h5>Step-by-Step Control Trace</h5>
       <ul style="list-style:none;padding-left:0;">${sc.steps.map(s => `<li style="margin-bottom:8px;">${s}</li>`).join('')}</ul>
-    </div>`
-  );
+    </div>
+  `;
 }
 
 function clearScenario() {
@@ -1462,7 +1514,7 @@ function inspectNode(nid) {
     ...n.supporting.map(pid => `<span class="pill supporting" style="color:${pColor(pid)}">${PRINCIPLES.find(p=>p.id===pid).name} (Supporting)</span>`)
   ].join(' ');
 
-  const msBadges = n.msTools.map(t => `<span class="ms-badge">${t.name} ${statusLabel(t.status)}</span>`).join('');
+  const msBadges = n.msTools.map(t => t.url ? `<a class="ms-badge" href="${t.url}" target="_blank" rel="noopener">${t.name} &#8599; ${statusLabel(t.status)}</a>` : `<span class="ms-badge">${t.name} ${statusLabel(t.status)}</span>`).join('');
   const whenHtml = (n.whenToUse && n.whenToUse.length)
     ? `<div class="ins-section"><h5>When to Use Which Tool</h5><ul class="when-list">${n.whenToUse.map(w => `<li><strong>${w.tool}:</strong> ${w.role}</li>`).join('')}</ul></div>`
     : '';
@@ -1482,9 +1534,9 @@ function inspectNode(nid) {
       })()
     : '';
 
-  openInspector(
-    `<div class="inspector-badge">${n.row === 1 ? 'Know & Decide · Map & Govern' : n.row === 2 ? 'Bound · Manage (Runtime)' : 'Observe · Test · Evidence · Measure & Debug'}</div>`,
-    `<h2>${n.title}</h2>
+  document.getElementById('inspector').innerHTML = `
+    <div class="inspector-badge">${n.row === 1 ? 'Know & Decide · Map & Govern' : n.row === 2 ? 'Bound · Manage (Runtime)' : 'Observe · Test · Evidence · Measure & Debug'}</div>
+    <h2>${n.title}</h2>
     ${activeRiskCallout}
     <div class="ins-section">
       <h5>What this control does</h5>
@@ -1514,8 +1566,8 @@ function inspectNode(nid) {
     <div class="ins-section">
       <h5>Principles Enforced</h5>
       <div class="pills" style="gap:6px;margin-top:4px;">${pBadges}</div>
-    </div>`
-  );
+    </div>
+  `;
 }
 
 function highlightNodeFlows(nid) {
@@ -1534,9 +1586,9 @@ function inspectPrinciple(pid) {
   const p = PRINCIPLES.find(x => x.id === pid);
   const prim = NODES.filter(n => n.primary.includes(pid)).map(n => `<li><strong>${n.title}</strong></li>`).join('');
   const supp = NODES.filter(n => n.supporting.includes(pid)).map(n => `<li>${n.title}</li>`).join('');
-  openInspector(
-    `<div class="inspector-badge" style="background:${p.color};color:#fff;">RAI Principle</div>`,
-    `<h2>${p.name}</h2>
+  document.getElementById('inspector').innerHTML = `
+    <div class="inspector-badge" style="background:${p.color};color:#fff;">RAI Principle</div>
+    <h2>${p.name}</h2>
     <div class="ins-section">
       <h5>Why it matters</h5>
       <div class="risk-box" style="background:#f8fafc;border-left-color:${p.color};color:#0f172a;">${p.why}</div>
@@ -1548,8 +1600,8 @@ function inspectPrinciple(pid) {
     <div class="ins-section">
       <h5>Supporting Controls</h5>
       <ul>${supp || '<li>None</li>'}</ul>
-    </div>`
-  );
+    </div>
+  `;
 }
 
 function toggleFlow(type, show) {
@@ -1812,13 +1864,13 @@ function traceRisk(num, keepCurrentMode) {
     else el.classList.add('dimmed');
   });
   updateRiskBanner();
-  openInspector(
-    `<div class="inspector-badge" style="background:#e0f2fe;color:#0369a1;">RAI Risk #${r.num} · ${r.principle}</div>`,
-    `<h2>${r.title}</h2>
+  document.getElementById('inspector').innerHTML = `
+    <div class="inspector-badge" style="background:#e0f2fe;color:#0369a1;">RAI Risk #${r.num} · ${r.principle}</div>
+    <h2>${r.title}</h2>
     <div class="ins-section"><h5>Risk &amp; Potential Harm</h5><p>${r.desc}</p><div class="risk-box" style="margin-top:6px;"><strong>Harm:</strong> ${r.harm}</div></div>
     <div class="ins-section"><h5>Controls Mitigating This Risk (Click any highlighted box)</h5><ul>${r.controls.map(cid => `<li><a href="#" onclick="inspectNode('${cid}');return false;" style="color:#0369a1;font-weight:700;text-decoration:none;">${NODES.find(n=>n.id===cid).title} &rarr;</a></li>`).join('')}</ul></div>
-    <div class="ins-section"><h5>Framework Reference</h5><p style="font-size:12px;color:#475569;">${r.std}</p></div>`
-  );
+    <div class="ins-section"><h5>Framework Reference</h5><p style="font-size:12px;color:#475569;">${r.std}</p></div>
+  `;
 }
 
 renderRisks();
@@ -1831,7 +1883,7 @@ function renderMatrix() {
       if (n.supporting.includes(p.id)) return `<td title="Supporting"><span class="dot-support" style="border-color:${p.color}"></span></td>`;
       return `<td></td>`;
     }).join('');
-    return `<tr><td>${n.title}</td>${cells}<td style="text-align:left;font-size:11.5px;color:#334155;">${n.msTools.map(t => `${t.name} ${statusLabel(t.status)}`).join('<br>')}</td></tr>`;
+    return `<tr><td>${n.title}</td>${cells}<td style="text-align:left;font-size:11.5px;color:#334155;">${n.msTools.map(t => `${t.url ? `<a class="tool-link" href="${t.url}" target="_blank" rel="noopener">${t.name} &#8599;</a>` : t.name} ${statusLabel(t.status)}`).join('<br>')}</td></tr>`;
   }).join('');
   tbl.innerHTML = head + rows;
 }
@@ -1839,11 +1891,14 @@ function renderMatrix() {
 function switchView(view, btn) {
   currentMode = view;
   if (view === 'arch' || view === 'tech') lastDiagramMode = view;
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.header .tab-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
   document.getElementById('archView').classList.toggle('hidden', view === 'matrix' || view === 'risks');
-  document.getElementById('risksView').classList.toggle('active', view === 'risks');
+  document.getElementById('riskReviewTab').classList.toggle('active', view === 'risks');
   document.getElementById('matrixView').classList.toggle('active', view === 'matrix');
+  if (view === 'risks') {
+    setTimeout(rrDrawFlows, 40);
+  }
   if (view === 'arch' || view === 'tech') {
     const showNet = view === 'tech';
     visibleFlows['net-purple'] = showNet;
@@ -1866,6 +1921,287 @@ function switchView(view, btn) {
 }
 
 init();
+const RR_RISKS = [
+  { num: 1, title: 'Biased & unfair outcomes', principle: 'Fairness',
+    desc: 'Subgroups receive inequitable quality of service, allocation, or disparate impact.',
+    harm: 'Discrimination claims, disparate harm, lost user trust.',
+    std: 'NIST AI RMF (Harmful Bias Managed, MEASURE 2.11) | EU AI Act Art. 10',
+    controls: ['impact', 'evaluation', 'observability', 'redress'] },
+  { num: 2, title: 'Unassessed impact & risk tiering', principle: 'Accountability',
+    desc: 'An AI use case ships without risk classification or a pre-release impact assessment.',
+    harm: 'Regulatory penalties, unmitigated harm, forced withdrawal.',
+    std: 'NIST AI RMF (GOVERN 1.1, MAP 5.1) | EU AI Act Arts. 6, 27',
+    controls: ['inventory', 'impact', 'policy'] },
+  { num: 3, title: 'Ineffective human oversight', principle: 'Accountability',
+    desc: 'Humans are nominally in the loop but lack context, authority, or tooling to override.',
+    harm: 'Automation bias, unchecked high-impact actions.',
+    std: 'NIST AI RMF (GOVERN 3.2, MAP 3.5) | EU AI Act Arts. 14, 26(2)',
+    controls: ['policy', 'action', 'redress'] },
+  { num: 4, title: 'Missing auditability & lineage', principle: 'Accountability & Transparency',
+    desc: 'Inability to trace what was decided, on which model/prompt/data version, and why.',
+    harm: 'Failed audits, non-defensible compliance posture.',
+    std: 'NIST AI RMF (MEASURE 2.8, Transparent) | EU AI Act Art. 12',
+    controls: ['release', 'retrieval', 'evidence'] },
+  { num: 5, title: 'Lack of AI disclosure & provenance', principle: 'Transparency',
+    desc: 'Users are unaware they are interacting with AI or consuming synthetic content.',
+    harm: 'User deception, regulatory transparency breach.',
+    std: 'NIST AI RMF (Accountable & Transparent) | EU AI Act Art. 50',
+    controls: ['boundary'] },
+  { num: 6, title: 'Shadow AI & uninventoried systems', principle: 'Accountability',
+    desc: 'Teams deploy or feed sensitive data into unapproved, unregistered AI tools or agents.',
+    harm: 'Unmanaged risk exposure, invisible data loss.',
+    std: 'NIST AI RMF (GOVERN 1.6 Inventory) | EU AI Act Art. 4',
+    controls: ['inventory', 'policy'] },
+  { num: 7, title: 'Silent model & data drift', principle: 'Reliability & Safety',
+    desc: 'Data distribution shifts or unpinned model updates degrade behavior unnoticed.',
+    harm: 'Silent accuracy loss, broken downstream workflows.',
+    std: 'NIST AI RMF (MEASURE 2.4, MANAGE 4.1) | EU AI Act Arts. 15, 72',
+    controls: ['release', 'observability', 'evaluation'] },
+  { num: 8, title: 'Harmful, ungrounded, or infringing output', principle: 'Reliability & Safety',
+    desc: 'Outputs contain toxic content, hallucinations/confabulations, or protected IP.',
+    harm: 'User harm, misinformation, IP & brand liability.',
+    std: 'NIST AI 600-1 (Confabulation, Dangerous Content, IP)',
+    controls: ['workflow', 'retrieval', 'evaluation'] },
+  { num: 9, title: 'Privacy & sensitive data leakage', principle: 'Privacy & Security',
+    desc: 'Prompts, RAG retrieval, or over-permissioned agents expose PII or confidential data.',
+    harm: 'Privacy breaches, cross-tenant leaks, regulatory fines.',
+    std: 'NIST AI RMF (MEASURE 2.10) & AI 600-1 (Data Privacy) | EU AI Act Art. 10',
+    controls: ['boundary', 'workflow', 'retrieval', 'action', 'api'] },
+  { num: 10, title: 'Accessibility & language exclusion', principle: 'Inclusiveness',
+    desc: 'People using assistive technology or non-dominant languages get degraded or no service.',
+    harm: 'User exclusion, accessibility non-compliance.',
+    std: 'NIST AI 600-1 (Homogenization / Bias) | EU AI Act Art. 16(l)',
+    controls: ['impact', 'boundary', 'evaluation', 'redress'] }
+];
+
+const RR_SCENARIOS = [
+  { id: 'injection', num: 'S1', title: 'Prompt injection & data exfiltration',
+    subtitle: 'Jailbreak & PII leak blocked before retrieval',
+    nodes: ['boundary', 'workflow', 'observability'],
+    steps: [
+      '<strong>1. User &amp; access boundary:</strong> Authenticated user submits prompt; Entra ID holds session isolation.',
+      '<strong>2. Orchestration &amp; guardrails:</strong> Content Safety (Prompt Shields) detects indirect jailbreak; Purview flags PII.',
+      '<strong>3. Red Deny Path:</strong> Request is blocked before reaching RAG or tools; safe refusal returned.',
+      '<strong>4. Outcome monitoring:</strong> Block telemetry logged for Defender for Cloud AI threat alerts.'
+    ] },
+  { id: 'action', num: 'S2', title: 'Unauthorized or high-risk agent action',
+    subtitle: 'Policy revalidation + human override before backend commit',
+    nodes: ['policy', 'workflow', 'action', 'api', 'evidence'],
+    steps: [
+      '<strong>1. Policy gates:</strong> Agent 365 &amp; Purview define which tool calls require human confirmation.',
+      '<strong>2. Model guardrails:</strong> Model proposes calling a high-impact business tool.',
+      '<strong>3. Tool &amp; action gateway:</strong> APIM + Entra Agent ID revalidate scope; HAX override pauses for approval.',
+      '<strong>4. Business API &amp; Evidence:</strong> Authorized call commits; decision &amp; override logged in Audit repo.'
+    ] },
+  { id: 'fairness', num: 'S3', title: 'Subgroup performance drift & appeal',
+    subtitle: 'Cohort monitoring + DiCE recourse + rollback loop',
+    nodes: ['observability', 'evaluation', 'redress', 'release', 'evidence'],
+    steps: [
+      '<strong>1. Outcome monitoring:</strong> Disaggregated telemetry detects higher failure rate for a cohort/language.',
+      '<strong>2. User appeals &amp; redress:</strong> Affected user appeals; HAX + DiCE Counterfactuals support human review.',
+      '<strong>3. Evaluation &amp; red-teaming:</strong> RAI Dashboard (Error Analysis + Fairlearn) diagnoses root cause.',
+      '<strong>4. Release &amp; Evidence:</strong> Alert triggers rollback/patch; full trace stored in Audit repository.'
+    ] }
+];
+
+let rrMode = 'arch';
+let rrActiveItem = { type: 'risk', id: 1 };
+let rrSelectedNode = null;
+
+function rrPColorUnused(id) { return PRINCIPLES.find(p => p.id === id).color; }
+function rrStatusLabelUnused(s) {
+  if (s === 'ga') return '<span class="st-tag st-ga">GA</span>';
+  if (s === 'new') return '<span class="st-tag st-new">Ignite 26</span>';
+  if (s === 'prev') return '<span class="st-tag st-prev">Preview</span>';
+  if (s === 'cust') return '<span class="st-tag st-cust">Custom</span>';
+  return '<span class="st-tag st-ver">Verify</span>';
+}
+
+function rrInit() {
+  document.getElementById('riskList').innerHTML = RR_RISKS.map(r => `
+    <button class="nav-item" id="nav-risk-${r.num}" onclick="rrSelectRisk(${r.num})">
+      <span class="nav-num">${r.num}</span>
+      <div style="min-width:0;"><div class="nav-title">${r.title}</div><div class="nav-sub">${r.principle}</div></div>
+    </button>
+  `).join('');
+
+  document.getElementById('scenList').innerHTML = RR_SCENARIOS.map(s => `
+    <button class="nav-item scen" id="nav-scen-${s.id}" onclick="rrSelectScenario('${s.id}')">
+      <span class="nav-num">${s.num}</span>
+      <div style="min-width:0;"><div class="nav-title">${s.title}</div><div class="nav-sub">${s.subtitle}</div></div>
+    </button>
+  `).join('');
+
+  rrRenderNodes();
+  rrSelectRisk(1);
+  window.addEventListener('resize', rrDrawFlows);
+}
+
+function rrSetMode(m, btn) {
+  rrMode = m;
+  document.querySelectorAll('#riskReviewTab .tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  rrRenderNodes();
+  rrApplyHighlight();
+  setTimeout(rrDrawFlows, 30);
+}
+
+function rrRenderNodes() {
+  [1, 2, 3].forEach(r => document.getElementById('rr-row' + r).innerHTML = '');
+  NODES.forEach(n => {
+    const el = document.createElement('div');
+    el.className = `node ${n.tier}`;
+    el.id = 'rr-node-' + n.id;
+    el.onclick = () => rrInspectNode(n.id);
+    const pills = n.primary.map(pid => `<span class="pill" style="background:${pColor(pid)}">${pid}</span>`).join('');
+    const body = rrMode === 'tech'
+      ? `<div class="node-sub">${n.msTools.map(t => `${t.url ? `<a class="tool-link" href="${t.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${t.name} &#8599;</a>` : t.name} ${statusLabel(t.status)}`).join('<br>')}</div>`
+      : `<div class="node-sub">${n.short || n.items[0]}</div>`;
+    el.innerHTML = `<div><div class="node-title">${n.title}</div>${body}</div><div class="pills">${pills}</div>`;
+    document.getElementById('rr-row' + n.row).appendChild(el);
+  });
+}
+
+function rrSelectRisk(num) {
+  rrActiveItem = { type: 'risk', id: num };
+  rrSelectedNode = null;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.id === 'nav-risk-' + num));
+  const r = RR_RISKS.find(x => x.num === num);
+  const prev = num > 1 ? num - 1 : 10, next = num < 10 ? num + 1 : 1;
+  const card = document.getElementById('contextCard');
+  card.classList.remove('scen-mode');
+  card.innerHTML = `
+    <div class="ctx-top">
+      <div>
+        <span class="ctx-badge">RAI Risk #${r.num} of 10 · ${r.principle}</span>
+        <div class="ctx-title">${r.title}</div>
+      </div>
+      <div class="ctx-nav">
+        <button class="ctx-btn" onclick="rrSelectRisk(${prev})">&lsaquo; Prev Risk</button>
+        <button class="ctx-btn" onclick="rrSelectRisk(${next})">Next Risk &rsaquo;</button>
+      </div>
+    </div>
+    <div class="ctx-grid">
+      <div class="ctx-box"><span class="ctx-label">What Can Go Wrong</span>${r.desc}</div>
+      <div class="ctx-box harm"><span class="ctx-label">Potential Harm</span>${r.harm}</div>
+      <div class="ctx-box"><span class="ctx-label">Illustrative Standard Mapping</span>${r.std}</div>
+    </div>
+  `;
+  rrApplyHighlight();
+  rrInspectNode(r.controls[0]);
+}
+
+function rrSelectScenario(sid) {
+  rrActiveItem = { type: 'scen', id: sid };
+  rrSelectedNode = null;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.id === 'nav-scen-' + sid));
+  const s = RR_SCENARIOS.find(x => x.id === sid);
+  const card = document.getElementById('contextCard');
+  card.classList.add('scen-mode');
+  card.innerHTML = `
+    <div class="ctx-top">
+      <div>
+        <span class="ctx-badge">Guided Scenario ${s.num}</span>
+        <div class="ctx-title">${s.title}</div>
+      </div>
+    </div>
+    <div class="scen-steps">${s.steps.map(st => `<div class="scen-step">${st}</div>`).join('')}</div>
+  `;
+  rrApplyHighlight();
+  rrInspectNode(s.nodes[0]);
+}
+
+function rrApplyHighlight() {
+  const list = rrActiveItem.type === 'risk'
+    ? RR_RISKS.find(x => x.num === rrActiveItem.id).controls
+    : RR_SCENARIOS.find(x => x.id === rrActiveItem.id).nodes;
+  const col = rrActiveItem.type === 'risk' ? '#0284c7' : '#dc2626';
+  NODES.forEach(n => {
+    const el = document.getElementById('rr-node-' + n.id);
+    el.classList.remove('dimmed', 'highlight', 'selected');
+    el.style.setProperty('--hl-color', col);
+    if (list.includes(n.id)) el.classList.add('highlight');
+    else el.classList.add('dimmed');
+  });
+  setTimeout(rrDrawFlows, 20);
+}
+
+function rrInspectNode(nid) {
+  rrSelectedNode = nid;
+  document.querySelectorAll('#riskReviewTab .node').forEach(el => el.classList.toggle('selected', el.id === 'node-' + nid));
+  const n = NODES.find(x => x.id === nid);
+  const msBadges = n.msTools.map(t => t.url ? `<a class="ms-badge" href="${t.url}" target="_blank" rel="noopener">${t.name} &#8599; ${statusLabel(t.status)}</a>` : `<span class="ms-badge">${t.name} ${statusLabel(t.status)}</span>`).join('');
+  document.getElementById('detailDrawer').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong style="font-size:15px;color:var(--navy);">Control Detail: ${n.title}</strong>
+      <span style="font-size:11.5px;color:var(--muted);">${n.short || n.items[0]}</span>
+    </div>
+    <div class="detail-grid">
+      <div><span class="ctx-label">Evidence Required</span><strong>${n.evidence}</strong></div>
+      <div><span class="ctx-label">Microsoft &amp; Azure Stack</span><div>${msBadges}</div></div>
+      <div><span class="ctx-label">Builder Anchor</span>${n.builder}</div>
+    </div>
+  `;
+}
+
+function rrDrawFlows() {
+  const svg = document.getElementById('rr-flowSvg');
+  const wrap = document.getElementById('rr-canvasWrap').getBoundingClientRect();
+  const r1 = document.getElementById('rr-row1').getBoundingClientRect();
+  const r2 = document.getElementById('rr-row2').getBoundingClientRect();
+  const r3 = document.getElementById('rr-row3').getBoundingClientRect();
+  const g12 = ((r1.bottom - wrap.top) + (r2.top - wrap.top)) / 2;
+  const g23 = ((r2.bottom - wrap.top) + (r3.top - wrap.top)) / 2;
+
+  const activeList = rrActiveItem.type === 'risk'
+    ? RR_RISKS.find(x => x.num === rrActiveItem.id).controls
+    : RR_SCENARIOS.find(x => x.id === rrActiveItem.id).nodes;
+
+  svg.innerHTML = `<defs>
+    <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="#0284c7"/></marker>
+    <marker id="arr-blue-rev" markerWidth="6" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="6 0,0 3,6 6" fill="#0284c7"/></marker>
+    <marker id="arr-red" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0,6 3,0 6" fill="#dc2626"/></marker>
+  </defs>`;
+
+  function box(id) {
+    const b = document.getElementById('rr-node-' + id).getBoundingClientRect();
+    return { left: b.left - wrap.left, right: b.right - wrap.left, top: b.top - wrap.top, bottom: b.bottom - wrap.top, cx: b.left - wrap.left + b.width / 2, cy: b.top - wrap.top + b.height / 2 };
+  }
+
+  FLOWS.forEach(f => {
+    const a = box(f.from), b = box(f.to);
+    let d = '';
+    if (f.from === 'policy' && f.to === 'evidence') {
+      const gx = box('api').right + 8;
+      d = `M ${a.right} ${a.cy} L ${gx} ${a.cy} L ${gx} ${g23 - 10} L ${b.cx + 20} ${g23 - 10} L ${b.cx + 20} ${b.top}`;
+    } else if (f.from === 'observability' && f.to === 'release') {
+      const gx = box('boundary').left - 8;
+      d = `M ${a.cx - 18} ${a.top} L ${a.cx - 18} ${g23 - 3} L ${gx} ${g23 - 3} L ${gx} ${g12 + 10} L ${b.cx - 20} ${g12 + 10} L ${b.cx - 20} ${b.bottom}`;
+    } else if (Math.abs(a.cy - b.cy) < 20) {
+      d = a.cx < b.cx ? `M ${a.right} ${a.cy} L ${b.left} ${b.cy}` : `M ${a.left} ${a.cy + 12} L ${b.right} ${b.cy + 12}`;
+    } else if (a.bottom < r2.top - wrap.top && b.top > r1.bottom - wrap.top && b.bottom < r3.top - wrap.top) {
+      const ym = f.from === 'release' ? g12 - 5 : g12 + 5;
+      d = `M ${a.cx} ${a.bottom} L ${a.cx} ${ym} L ${b.cx} ${ym} L ${b.cx} ${b.top}`;
+    } else if (a.top > r1.bottom - wrap.top && a.bottom < r3.top - wrap.top && b.top > r2.bottom - wrap.top) {
+      const ym = f.from === 'boundary' ? g23 + 7 : f.from === 'workflow' ? g23 - 7 : g23;
+      d = `M ${a.cx} ${a.bottom} L ${a.cx} ${ym} L ${b.cx} ${ym} L ${b.cx} ${b.top}`;
+    }
+    if (!d) return;
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', f.type === 'dash-red' ? '#dc2626' : '#0284c7');
+    path.setAttribute('stroke-width', '1.8');
+    if (f.type !== 'solid-blue') path.setAttribute('stroke-dasharray', '5,4');
+    path.setAttribute('marker-end', f.type === 'dash-red' ? 'url(#arr-red)' : 'url(#arr-blue)');
+    if (f.bidir) path.setAttribute('marker-start', 'url(#arr-blue-rev)');
+    const inActive = activeList.includes(f.from) && activeList.includes(f.to);
+    path.classList.add(inActive ? 'active-flow' : 'dimmed-flow');
+    svg.appendChild(path);
+  });
+}
+
+rrInit();
 </script>
 </body>
 </html>
