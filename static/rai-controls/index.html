@@ -161,15 +161,140 @@
   .line-dash-blue { border-top: 2.5px dashed var(--blue-flow); }
   .line-dash-red { border-top: 2.5px dashed var(--red-deny); }
 
+  /* Optional Top Architecture Guide */
+  .guide-wrap {
+    margin-bottom: 12px;
+  }
+  .guide-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--navy);
+    text-align: left;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .guide-toggle:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+  }
+  .guide-toggle-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .guide-pill {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--ice);
+    color: var(--navy);
+  }
+  .guide-cta {
+    color: #0284c7;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .guide-chevron {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .guide-drawer {
+    display: none;
+    margin-top: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .guide-drawer.open {
+    display: block;
+  }
+  .guide-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .guide-drawer-head h3 {
+    font-size: 15px;
+    color: var(--navy);
+    margin: 0;
+  }
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) {
+    .guide-grid { grid-template-columns: 1fr; }
+  }
+  .guide-item h5 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .guide-item p {
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.45;
+  }
+
   /* Main Layout */
   .main-grid {
     display: grid;
-    grid-template-columns: 1fr 340px;
+    grid-template-columns: 1fr;
     gap: 16px;
     align-items: start;
   }
+  .main-grid.has-inspector {
+    grid-template-columns: 1fr 340px;
+  }
+  .inspector.hidden {
+    display: none;
+  }
+  .inspector-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .inspector-head-row .inspector-badge {
+    margin-bottom: 0;
+  }
+  .inspector-close {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--muted);
+    border-radius: 5px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .inspector-close:hover {
+    background: #e2e8f0;
+    color: var(--navy);
+  }
   @media (max-width: 1100px) {
-    .main-grid { grid-template-columns: 1fr; }
+    .main-grid, .main-grid.has-inspector { grid-template-columns: 1fr; }
     .inspector { position: static !important; }
   }
 
@@ -720,6 +845,36 @@
   </div>
 
   <div class="arch-view" id="archView">
+    <div class="guide-wrap">
+      <button type="button" class="guide-toggle" id="guideToggle" aria-expanded="false" onclick="toggleGuide()">
+        <span class="guide-toggle-left">
+          <span class="guide-pill">Architecture Guide</span>
+          <span>To learn how to navigate this information and quick instructions, <span class="guide-cta">click here</span></span>
+        </span>
+        <span class="guide-chevron" id="guideChevron">Show &#9662;</span>
+      </button>
+      <div class="guide-drawer" id="guideDrawer">
+        <div class="guide-drawer-head">
+          <h3>Select a Control or Principle</h3>
+          <button type="button" class="inspector-close" onclick="toggleGuide(false)">Hide &times;</button>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-item">
+            <h5>How to use this view</h5>
+            <p>Click any of the <strong>13 control components</strong> to see what it does, why it is critical for AI builders, and which Responsible AI principles it carries.</p>
+          </div>
+          <div class="guide-item">
+            <h5>Multi-Principle Filtering</h5>
+            <p>Use the <strong>Principle buttons</strong> below or the <strong>6 Principle cards</strong> at the bottom to highlight every component that enforces that principle (solid border = Primary, dashed border = Supporting).</p>
+          </div>
+          <div class="guide-item">
+            <h5>Why the red dashed lines matter</h5>
+            <p>Runtime controls are not passive observers&mdash;<strong>Input/output checks</strong>, <strong>Action enforcement</strong>, and <strong>Outcome alerts</strong> can actively deny, block, or halt unsafe behavior.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="toolbar">
       <div class="filter-group" id="principleFilters">
         <span class="filter-label">Filter by Principle:</span>
@@ -734,7 +889,7 @@
       </div>
     </div>
 
-    <div class="main-grid">
+    <div class="main-grid" id="mainGrid">
       <div class="arch-card">
         <div class="canvas-wrap" id="canvasWrap">
           <svg class="flow-overlay" id="flowSvg"></svg>
@@ -773,23 +928,8 @@
         </div>
       </div>
 
-      <!-- Inspector Panel -->
-      <aside class="inspector" id="inspector">
-        <div class="inspector-badge">Architecture Guide</div>
-        <h2>Select a Control or Principle</h2>
-        <div class="ins-section">
-          <h5>How to use this view</h5>
-          <p>Click any of the <strong>13 control components</strong> to see what it does, why it is critical for AI builders, and which Responsible AI principles it carries.</p>
-        </div>
-        <div class="ins-section">
-          <h5>Multi-Principle Filtering</h5>
-          <p>Use the <strong>Principle buttons</strong> above or the <strong>6 Principle cards</strong> below to highlight every component that enforces that principle (solid border = Primary, dashed border = Supporting).</p>
-        </div>
-        <div class="ins-section">
-          <h5>Why the red dashed lines matter</h5>
-          <p>Runtime controls are not passive observers—<strong>Input/output checks</strong>, <strong>Action enforcement</strong>, and <strong>Outcome alerts</strong> can actively deny, block, or halt unsafe behavior.</p>
-        </div>
-      </aside>
+      <!-- Inspector Panel (opens on selection) -->
+      <aside class="inspector hidden" id="inspector"></aside>
     </div>
   </div>
 
@@ -1238,6 +1378,44 @@ function selectPrinciple(pid) {
   });
 }
 
+function toggleGuide(forceState) {
+  const drawer = document.getElementById('guideDrawer');
+  const btn = document.getElementById('guideToggle');
+  const chev = document.getElementById('guideChevron');
+  const open = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('open');
+  drawer.classList.toggle('open', open);
+  btn.setAttribute('aria-expanded', String(open));
+  chev.innerHTML = open ? 'Hide &#9652;' : 'Show &#9662;';
+  setTimeout(drawFlows, 20);
+}
+
+function openInspector(badgeHtml, bodyHtml) {
+  const ins = document.getElementById('inspector');
+  const grid = document.getElementById('mainGrid');
+  ins.innerHTML = `
+    <div class="inspector-head-row">
+      ${badgeHtml}
+      <button type="button" class="inspector-close" onclick="closeInspector()" title="Close details">&times; Close</button>
+    </div>
+    ${bodyHtml}
+  `;
+  ins.classList.remove('hidden');
+  grid.classList.add('has-inspector');
+  setTimeout(drawFlows, 20);
+}
+
+function closeInspector() {
+  selectedNode = null;
+  document.querySelectorAll('.node').forEach(el => el.classList.remove('selected'));
+  highlightNodeFlows(null);
+  const ins = document.getElementById('inspector');
+  const grid = document.getElementById('mainGrid');
+  ins.classList.add('hidden');
+  ins.innerHTML = '';
+  grid.classList.remove('has-inspector');
+  setTimeout(drawFlows, 20);
+}
+
 function runScenario(key, btn) {
   activeScenario = key;
   activePrinciple = 'ALL';
@@ -1255,14 +1433,14 @@ function runScenario(key, btn) {
     p.classList.toggle('active-flow', inSc);
     p.classList.toggle('dimmed-flow', !inSc);
   });
-  document.getElementById('inspector').innerHTML = `
-    <div class="inspector-badge" style="background:#fee2e2;color:#b91c1c;">Guided Risk Scenario</div>
-    <h2>${sc.title}</h2>
+  openInspector(
+    `<div class="inspector-badge" style="background:#fee2e2;color:#b91c1c;">Guided Risk Scenario</div>`,
+    `<h2>${sc.title}</h2>
     <div class="ins-section">
       <h5>Step-by-Step Control Trace</h5>
       <ul style="list-style:none;padding-left:0;">${sc.steps.map(s => `<li style="margin-bottom:8px;">${s}</li>`).join('')}</ul>
-    </div>
-  `;
+    </div>`
+  );
 }
 
 function clearScenario() {
@@ -1304,9 +1482,9 @@ function inspectNode(nid) {
       })()
     : '';
 
-  document.getElementById('inspector').innerHTML = `
-    <div class="inspector-badge">${n.row === 1 ? 'Know & Decide · Map & Govern' : n.row === 2 ? 'Bound · Manage (Runtime)' : 'Observe · Test · Evidence · Measure & Debug'}</div>
-    <h2>${n.title}</h2>
+  openInspector(
+    `<div class="inspector-badge">${n.row === 1 ? 'Know & Decide · Map & Govern' : n.row === 2 ? 'Bound · Manage (Runtime)' : 'Observe · Test · Evidence · Measure & Debug'}</div>`,
+    `<h2>${n.title}</h2>
     ${activeRiskCallout}
     <div class="ins-section">
       <h5>What this control does</h5>
@@ -1336,8 +1514,8 @@ function inspectNode(nid) {
     <div class="ins-section">
       <h5>Principles Enforced</h5>
       <div class="pills" style="gap:6px;margin-top:4px;">${pBadges}</div>
-    </div>
-  `;
+    </div>`
+  );
 }
 
 function highlightNodeFlows(nid) {
@@ -1356,9 +1534,9 @@ function inspectPrinciple(pid) {
   const p = PRINCIPLES.find(x => x.id === pid);
   const prim = NODES.filter(n => n.primary.includes(pid)).map(n => `<li><strong>${n.title}</strong></li>`).join('');
   const supp = NODES.filter(n => n.supporting.includes(pid)).map(n => `<li>${n.title}</li>`).join('');
-  document.getElementById('inspector').innerHTML = `
-    <div class="inspector-badge" style="background:${p.color};color:#fff;">RAI Principle</div>
-    <h2>${p.name}</h2>
+  openInspector(
+    `<div class="inspector-badge" style="background:${p.color};color:#fff;">RAI Principle</div>`,
+    `<h2>${p.name}</h2>
     <div class="ins-section">
       <h5>Why it matters</h5>
       <div class="risk-box" style="background:#f8fafc;border-left-color:${p.color};color:#0f172a;">${p.why}</div>
@@ -1370,8 +1548,8 @@ function inspectPrinciple(pid) {
     <div class="ins-section">
       <h5>Supporting Controls</h5>
       <ul>${supp || '<li>None</li>'}</ul>
-    </div>
-  `;
+    </div>`
+  );
 }
 
 function toggleFlow(type, show) {
@@ -1634,13 +1812,13 @@ function traceRisk(num, keepCurrentMode) {
     else el.classList.add('dimmed');
   });
   updateRiskBanner();
-  document.getElementById('inspector').innerHTML = `
-    <div class="inspector-badge" style="background:#e0f2fe;color:#0369a1;">RAI Risk #${r.num} · ${r.principle}</div>
-    <h2>${r.title}</h2>
+  openInspector(
+    `<div class="inspector-badge" style="background:#e0f2fe;color:#0369a1;">RAI Risk #${r.num} · ${r.principle}</div>`,
+    `<h2>${r.title}</h2>
     <div class="ins-section"><h5>Risk &amp; Potential Harm</h5><p>${r.desc}</p><div class="risk-box" style="margin-top:6px;"><strong>Harm:</strong> ${r.harm}</div></div>
     <div class="ins-section"><h5>Controls Mitigating This Risk (Click any highlighted box)</h5><ul>${r.controls.map(cid => `<li><a href="#" onclick="inspectNode('${cid}');return false;" style="color:#0369a1;font-weight:700;text-decoration:none;">${NODES.find(n=>n.id===cid).title} &rarr;</a></li>`).join('')}</ul></div>
-    <div class="ins-section"><h5>Framework Reference</h5><p style="font-size:12px;color:#475569;">${r.std}</p></div>
-  `;
+    <div class="ins-section"><h5>Framework Reference</h5><p style="font-size:12px;color:#475569;">${r.std}</p></div>`
+  );
 }
 
 renderRisks();
